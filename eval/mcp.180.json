@@ -1,0 +1,2 @@
+{"mcpServers": {"rby1": {"command": "ssh", "args": ["-o", "BatchMode=yes", "-p", "2222", "nvidia@192.168.1.80",
+  "~/rby1-mcp/.venv/bin/python -m rby1_mcp --address 192.168.30.1:50051"]}}}

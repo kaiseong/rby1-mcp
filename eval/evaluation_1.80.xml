@@ -1,0 +1,15 @@
+<!-- Read-only QA pairs for robot 1.80 (answers read directly via rby1-sdk on 2026-12-03).
+     Format follows Anthropic's mcp-builder evaluation guide. `answer` lists the substrings a
+     correct reply must contain, separated by "|". Fault-log answers change if logs are deleted. -->
+<evaluation>
+  <qa_pair><question>Which RB-Y1 model type (A or M) and model version is this robot?</question><answer>M|v1.2</answer></qa_pair>
+  <qa_pair><question>Which joint firmware version is installed on the largest number of joints?</question><answer>1250717</answer></qa_pair>
+  <qa_pair><question>Which joints run firmware 1250407?</question><answer>right_arm_6|left_arm_6</answer></qa_pair>
+  <qa_pair><question>Which joints do not report a firmware version?</question><answer>head_0|head_1</answer></qa_pair>
+  <qa_pair><question>What firmware version do the wheel motors run?</question><answer>1250116</answer></qa_pair>
+  <qa_pair><question>How many joints have a brake?</question><answer>20</answer></qa_pair>
+  <qa_pair><question>On what date (YYYY-MM-DD) was the oldest fault log stored on the robot recorded?</question><answer>2026-10-16</answer></qa_pair>
+  <qa_pair><question>On which date (YYYY-MM-DD) were the most fault logs recorded, and how many were recorded that day?</question><answer>2026-10-16|20</answer></qa_pair>
+  <qa_pair><question>What is the robot's joint_group_position_command.canceling_time parameter value?</question><answer>0.1</answer></qa_pair>
+  <qa_pair><question>List the names of the robot's power devices.</question><answer>5v|12v|24v|48v</answer></qa_pair>
+</evaluation>

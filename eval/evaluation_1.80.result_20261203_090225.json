@@ -1,0 +1,198 @@
+{
+ "summary": {
+  "correct": 10,
+  "total": 10,
+  "mean_tool_calls": 1.2,
+  "tool_errors": 0,
+  "mean_seconds": 9.3
+ },
+ "rows": [
+  {
+   "answer": "RB-Y1 M 타입, v1.2",
+   "tool_calls": [
+    {
+     "name": "rby1_get_robot_info",
+     "input": {}
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 8.6,
+   "output_tokens": 59,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "Which RB-Y1 model type (A or M) and model version is this robot?",
+   "expected": "M|v1.2",
+   "correct": true
+  },
+  {
+   "answer": "1250717 (18개 관절: torso_0–5, right_arm_0–5, left_arm_0–5)",
+   "tool_calls": [
+    {
+     "name": "rby1_get_robot_info",
+     "input": {}
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 9.0,
+   "output_tokens": 79,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "Which joint firmware version is installed on the largest number of joints?",
+   "expected": "1250717",
+   "correct": true
+  },
+  {
+   "answer": "`right_arm_6`, `left_arm_6`",
+   "tool_calls": [
+    {
+     "name": "rby1_get_robot_info",
+     "input": {}
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 8.9,
+   "output_tokens": 60,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "Which joints run firmware 1250407?",
+   "expected": "right_arm_6|left_arm_6",
+   "correct": true
+  },
+  {
+   "answer": "`head_0`, `head_1`",
+   "tool_calls": [
+    {
+     "name": "rby1_get_robot_info",
+     "input": {
+      "response_format": "detailed"
+     }
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 9.0,
+   "output_tokens": 79,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "Which joints do not report a firmware version?",
+   "expected": "head_0|head_1",
+   "correct": true
+  },
+  {
+   "answer": "휠 모터 4개(`wheel_fr`, `wheel_fl`, `wheel_rr`, `wheel_rl`) 모두 펌웨어 버전 `1250116`입니다 (RB-Y1 M v1.2, RPC `192.168.30.1:50051`에서 조회).",
+   "tool_calls": [
+    {
+     "name": "rby1_get_robot_info",
+     "input": {
+      "response_format": "detailed"
+     }
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 9.6,
+   "output_tokens": 170,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "What firmware version do the wheel motors run?",
+   "expected": "1250116",
+   "correct": true
+  },
+  {
+   "answer": "20개",
+   "tool_calls": [
+    {
+     "name": "rby1_get_robot_info",
+     "input": {
+      "response_format": "detailed"
+     }
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 8.9,
+   "output_tokens": 126,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "How many joints have a brake?",
+   "expected": "20",
+   "correct": true
+  },
+  {
+   "answer": "2026-10-16",
+   "tool_calls": [
+    {
+     "name": "rby1_list_fault_logs",
+     "input": {
+      "limit": 1,
+      "offset": 0
+     }
+    },
+    {
+     "name": "rby1_list_fault_logs",
+     "input": {
+      "limit": 20,
+      "offset": 37
+     }
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 9.6,
+   "output_tokens": 180,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "On what date (YYYY-MM-DD) was the oldest fault log stored on the robot recorded?",
+   "expected": "2026-10-16",
+   "correct": true
+  },
+  {
+   "answer": "2026-10-16, 20건",
+   "tool_calls": [
+    {
+     "name": "rby1_list_fault_logs",
+     "input": {
+      "limit": 500,
+      "offset": 0
+     }
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 11.0,
+   "output_tokens": 398,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "On which date (YYYY-MM-DD) were the most fault logs recorded, and how many were recorded that day?",
+   "expected": "2026-10-16|20",
+   "correct": true
+  },
+  {
+   "answer": "0.1",
+   "tool_calls": [
+    {
+     "name": "rby1_get_parameters",
+     "input": {
+      "name_contains": "canceling_time"
+     }
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 9.0,
+   "output_tokens": 73,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "What is the robot's joint_group_position_command.canceling_time parameter value?",
+   "expected": "0.1",
+   "correct": true
+  },
+  {
+   "answer": "`5v`, `12v`, `24v`, `48v`",
+   "tool_calls": [
+    {
+     "name": "rby1_get_robot_info",
+     "input": {
+      "response_format": "detailed"
+     }
+    },
+    {
+     "name": "rby1_get_status",
+     "input": {}
+    }
+   ],
+   "tool_errors": 0,
+   "seconds": 9.0,
+   "output_tokens": 122,
+   "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+   "question": "List the names of the robot's power devices.",
+   "expected": "5v|12v|24v|48v",
+   "correct": true
+  }
+ ]
+}

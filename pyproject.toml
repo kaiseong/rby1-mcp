@@ -1,0 +1,16 @@
+[project]
+name = "rby1-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for RB-Y1 (phase 1)"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2,<2", "rby1-sdk"]
+
+[project.scripts]
+rby1-mcp = "rby1_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rby1_mcp"]
