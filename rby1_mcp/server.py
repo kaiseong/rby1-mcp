@@ -102,7 +102,9 @@ def rby1_get_joint_states(group: Group = "all", response_format: ResponseFormat 
 @_tool("Get wrist IMU and FT sensors")
 def rby1_get_wrist_sensors(response_format: ResponseFormat = "concise") -> dict:
     """Right and left wrist: tool-flange IMU gyro (rad/s) and acceleration (m/s², ~9.8 at rest)
-    and force/torque sensor values (units not documented in rby1-sdk).
+    and force (N) / torque (N·m) sensor values. The torque scale is disputed (RPC raw/2000 vs
+    sensor manual raw/1000); mention this when torque magnitudes matter. RB-Y1 v1.3 has no
+    wrist FT sensor.
 
     Use when: asked about wrist IMU, gravity direction at the wrist, or FT readings.
     response_format='detailed' adds tool-flange output voltage, digital I/O and data age.

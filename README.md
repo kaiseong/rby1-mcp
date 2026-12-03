@@ -17,7 +17,7 @@ RB-Y1을 Claude 같은 Agent가 조회할 수 있게 하는 MCP 서버. **1단�
 | `rby1_get_robot_info` | 모델(A/M), 모델 버전, RPC·SDK 버전, 펌웨어 버전별 관절 |
 | `rby1_get_status` | 전원별 상태, 서보, 제어 관리자·제어 상태(다른 프로그램이 제어 중인지), EMO, 배터리, 준비 안 된 관절, 가까운 링크 쌍 |
 | `rby1_get_joint_states(group)` | 위치(deg), 전류(A), 온도(°C), 서보. detailed: 모터 종류, 목표(제어 중일 때만), 속도, 토크, 상태 |
-| `rby1_get_wrist_sensors` | 손목 IMU 자이로(rad/s)·가속도(m/s²), FT 값(단위는 SDK에 문서화되어 있지 않음) |
+| `rby1_get_wrist_sensors` | 손목 IMU 자이로(rad/s)·가속도(m/s²), FT 힘(N)·토크(N·m). 토크 환산값이 RPC(raw/2000)와 AIDIN 매뉴얼(raw/1000)에서 달라 확인 필요 |
 | `rby1_search_logs(min_level, contains, scan, limit)` | 최근 RPC 로그 검색 |
 | `rby1_list_fault_logs(limit, offset)` | 고장 로그 파일 목록(최신순, 페이지 나눔) |
 | `rby1_get_parameters(name_contains)` | RPC 파라미터 값. 이름에 pass/secret/token/key가 들어가면 `<redacted>` |

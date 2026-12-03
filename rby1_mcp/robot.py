@@ -6,7 +6,7 @@ tests/test_readonly.py enforces that by scanning the source.
 
 Units follow include/rby1-sdk/robot_state.h: joint rad -> reported in deg, rad/s -> deg/s,
 current A, torque N·m, temperature °C, tool-flange gyro rad/s, acceleration m/s².
-FT sensor units are not documented in rby1-sdk, so they are reported without a unit.
+FT sensor force N, torque N·m per rby1-sdk python docs; torque scale is disputed (see wrist_sensors).
 """
 
 import math
@@ -198,8 +198,8 @@ class ReadOnlyRobot:
             row = {
                 "gyro_rad_s": _vec(tf.gyro),
                 "acceleration_m_s2": _vec(tf.acceleration),
-                "ft_force": _vec(ft.force, 3),
-                "ft_torque": _vec(ft.torque, 4),
+                "ft_force_N": _vec(ft.force, 3),
+                "ft_torque_Nm": _vec(ft.torque, 4),
             }
             if detailed:
                 row.update({
@@ -211,7 +211,7 @@ class ReadOnlyRobot:
                     "ft_age_s": ft.time_since_last_update.total_seconds(),
                 })
             out[side] = row
-        out["ft_unit_note"] = "FT force/torque units are not documented in rby1-sdk."
+        out["ft_note"] = ("FT units N and N·m per rby1-sdk (python/robot_state.cpp). Torque scale is disputed: the RPC decodes raw/2000 (rby1 core/hardware/driver/ft_sensor.cpp, unchanged since 2024-08) but the AIDIN sensor manual says raw/1000, so torque may be half the true value.")
         if not self._powered(s):
             out["note"] = "Robot is unpowered: these values are not live."
         return out
